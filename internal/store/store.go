@@ -314,6 +314,9 @@ func (s *Store) Scenario() (*model.Scenario, error) {
 		sc.ScreeningVolumes = append(sc.ScreeningVolumes, volumes[name])
 	}
 	sc.Sort()
+	if err := sc.Validate(); err != nil {
+		return nil, fmt.Errorf("catalogue in %s is not a valid scenario: %w", s.Root, err)
+	}
 	return sc, nil
 }
 
